@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ brand_name }} - Daily Trends Digest</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard.index') }}"><span class="brand-mark">T</span><span>{{ brand_name }}</span></a>
+    <nav>
+      <a href="{{ url_for('dashboard.index') }}">Home Dashboard</a>
+      <a href="{{ url_for('dashboard.digest') }}">Five-Bullet Summary</a>
+      <a href="{{ url_for('dashboard.news') }}">Latest News</a>
+      <a href="{{ url_for('dashboard.ideas') }}">Content Ideas</a>
+      <a href="{{ url_for('dashboard.feed_status') }}">RSS Feed Status</a>
+      <a href="{{ url_for('dashboard.history') }}">Digest History</a>
+      <a href="{{ url_for('dashboard.settings') }}">Settings</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">{{ industry }}</p>
+        <h1>{% block title %}Daily Trends Digest{% endblock %}</h1>
+      </div>
+      <button class="primary generate-button" type="button" data-generate>GENERATE DAILY DIGEST</button>
+    </header>
+    <div id="loading" class="loading hidden">Fetching feeds and generating your digest...</div>
+    {% for message in get_flashed_messages() %}
+      <div class="flash">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

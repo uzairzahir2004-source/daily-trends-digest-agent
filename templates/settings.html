@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Settings & Configuration{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+  <h2>Brand and Daily Schedule</h2>
+  <form method="post">
+    <label>Brand name<input name="brand_name" value="{{ brand_name }}" required></label>
+    <label>Industry<input name="industry" value="{{ industry }}" required></label>
+    <div class="form-row">
+      <label>Daily hour (0-23)<input name="daily_hour" type="number" min="0" max="23" value="{{ hour }}"></label>
+      <label>Daily minute (0-59)<input name="daily_minute" type="number" min="0" max="59" value="{{ minute }}"></label>
+    </div>
+    <button class="primary" type="submit">SAVE SETTINGS</button>
+  </form>
+  <p class="info">Automatic execution requires this application or a scheduled process to remain running. Duplicate scheduled runs are prevented with a daily scheduled key.</p>
+</section>
+{% endblock %}
+

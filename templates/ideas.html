@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Brand Content Ideas{% endblock %}
+{% block content %}
+<section class="ideas-grid">
+{% for idea in ideas %}
+  <article class="panel idea-card">
+    <span class="badge">{{ idea.platform }}</span>
+    <h2>{{ idea.headline }}</h2>
+    <p class="topic"><strong>Topic:</strong> {{ idea.topic }}</p>
+    <p>{{ idea.explanation }}</p>
+    <div class="hashtags">{{ idea.hashtags|join(' ') }}</div>
+  </article>
+{% else %}
+  <p class="empty">Generate a digest to create article-based content ideas.</p>
+{% endfor %}
+</section>
+{% endblock %}
+

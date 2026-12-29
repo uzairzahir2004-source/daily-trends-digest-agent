@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Five-Bullet Daily Summary{% endblock %}
+{% block content %}
+<article class="digest-card">
+{% if report %}
+  <div class="digest-meta">
+    <span>{{ report.digest_date }}</span>
+    <span>{{ report.brand_name }}</span>
+  </div>
+  {% if not report.complete %}<p class="warning">Incomplete digest: only {{ report.bullets|length }} valid stories were available. No stories were fabricated.</p>{% endif %}
+  <ol class="digest-list">
+  {% for item in report.bullets %}
+    <li>
+      <h3>{{ item.headline }}</h3>
+      <p>{{ item.summary }}</p>
+      <div class="metadata">
+        <span>{{ item.category }}</span>
+        <span>{{ item.source_name }}</span>
+        {% if item.published_at %}<time>{{ item.published_at[:10] }}</time>{% endif %}
+        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Read original source</a>
+      </div>
+    </li>
+  {% endfor %}
+  </ol>
+{% else %}
+  <p class="empty">No digest available. Generate a daily digest to see five source-backed bullet points.</p>
+{% endif %}
+</article>
+{% endblock %}
+

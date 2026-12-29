@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}RSS Feed Status{% endblock %}
+{% block content %}
+<section class="panel table-panel">
+  <table>
+    <thead><tr><th>Source</th><th>Feed URL</th><th>Status</th><th>Articles</th><th>Checked</th><th>Error</th></tr></thead>
+    <tbody>
+    {% for feed in feeds %}
+      <tr>
+        <td><strong>{{ feed.name }}</strong></td><td><a href="{{ feed.url }}" target="_blank" rel="noopener noreferrer">{{ feed.url }}</a></td>
+        <td><span class="{{ 'ok' if feed.success else 'failed' }}">{{ 'Successful' if feed.success else 'Failed' }}</span></td>
+        <td>{{ feed.article_count }}</td><td>{{ feed.checked_at or '-' }}</td><td>{{ feed.error or '-' }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6">No feed checks have run yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Home Dashboard{% endblock %}
+{% block content %}
+<section class="stats-grid">
+  <article class="stat"><span>Total RSS Feeds</span><strong>5</strong></article>
+  <article class="stat"><span>Feeds Successful</span><strong>{{ feed_status|selectattr('success','equalto',1)|list|length }}</strong></article>
+  <article class="stat"><span>Articles in Database</span><strong>{{ article_count }}</strong></article>
+  <article class="stat"><span>Last Successful Update</span><strong class="compact">{{ latest_update or "Not yet" }}</strong></article>
+</section>
+
+<section class="grid-two">
+  <article class="panel">
+    <div class="panel-heading"><h2>Latest Digest</h2>{% if latest %}<span class="badge">{{ latest.digest_date }}</span>{% endif %}</div>
+    {% if latest %}
+      {% for item in latest.report.bullets[:5] %}
+      <div class="news-row">
+        <div><strong>{{ item.headline }}</strong><p>{{ item.summary }}</p></div>
+        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Source</a>
+      </div>
+      {% endfor %}
+      {% if not latest.report.complete %}<p class="warning">The digest is incomplete because fewer than five valid stories were available.</p>{% endif %}
+    {% else %}
+      <p class="empty">No digest has been generated yet. Use the Generate button to create the first one.</p>
+    {% endif %}
+  </article>
+  <article class="panel">
+    <div class="panel-heading"><h2>Feed Health</h2></div>
+    {% for feed in feed_status %}
+      <div class="feed-row">
+        <span>{{ feed.name }}</span>
+        <span class="{{ 'ok' if feed.success else 'failed' }}">{{ 'Online' if feed.success else 'Unavailable' }}</span>
+      </div>
+    {% else %}
+      <p class="empty">Feed status appears after the first generation.</p>
+    {% endfor %}
+  </article>
+</section>
+{% endblock %}
+

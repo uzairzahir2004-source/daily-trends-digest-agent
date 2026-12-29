@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Digest History{% endblock %}
+{% block content %}
+<section class="history-list">
+{% for digest in digests %}
+  <article class="panel history-row">
+    <div><span class="badge">{{ digest.digest_date }}</span><h2>{{ digest.report.brand_name }} Daily Digest</h2><p>{{ digest.report.bullets|length }} stories · {{ digest.created_at }}</p></div>
+    <a class="primary" href="{{ url_for('dashboard.history_detail', digest_id=digest.id) }}">View Digest</a>
+  </article>
+{% else %}
+  <p class="empty">No previous digests are saved.</p>
+{% endfor %}
+</section>
+{% endblock %}
+
